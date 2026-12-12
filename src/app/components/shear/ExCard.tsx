@@ -16,7 +16,13 @@ const ExCard = ({ ex }: IExcardProps) => {
         {/* Exercise Image */}
         <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gray-900">
           <Image
-            src={cardImg}
+            src={
+              ex.image &&
+              typeof ex.image === "string" &&
+              ex.image.startsWith("http")
+                ? ex.image
+                : cardImg
+            }
             alt={ex.name}
             fill
             className="object-cover"

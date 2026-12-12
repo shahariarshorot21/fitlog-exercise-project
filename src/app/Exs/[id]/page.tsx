@@ -100,7 +100,13 @@ export default function ExerciseDetailsPage({ params }: PageProps) {
         {/* Left Side: Exercise Image */}
         <div className="relative w-full aspect-[3/4] rounded-3xl overflow-hidden bg-gray-900 border border-gray-800">
           <Image
-            src={cardImg}
+            src={
+              ex.image &&
+              typeof ex.image === "string" &&
+              ex.image.startsWith("http")
+                ? ex.image
+                : cardImg
+            }
             alt={ex.name || "Exercise"}
             fill
             className="object-cover"
